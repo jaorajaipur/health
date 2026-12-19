@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #0B245B;
+  --color-surface-deep: #071942;
+  --color-surface-container-low: #102E6E;
+  --color-surface-container: #163A82;
+  --color-surface-container-high: #1E489B;
+  --color-on-surface: #F8FAFC;
+  --color-on-surface-variant: #CBD5E1;
+  --color-outline: #2B59B5;
+  --color-outline-variant: #3B6ED0;
+  --color-primary: #00F5D4;
+  --color-on-primary: #070B14;
+  --color-primary-container: #00382F;
+  --color-on-primary-container: #B6FFED;
+  --color-secondary: #39FF14;
+  --color-on-secondary: #070B14;
+  --color-secondary-container: #053900;
+  --color-on-secondary-container: #CBFFB6;
+  --color-mint: #10B981;
+  --color-on-mint: #070B14;
+  --color-tertiary: #A855F7;
+  --color-on-tertiary: #070B14;
+  --color-tertiary-container: #2C0051;
+  --color-on-tertiary-container: #F0DBFF;
+  --color-error: #FF4D6D;
+  --color-on-error: #070B14;
+  --color-error-container: #410002;
+  --color-on-error-container: #FFDAD6;
+  --color-warning: #F59E0B;
+  --color-on-warning: #070B14;
+  --color-warning-container: #3B2200;
+  --color-on-warning-container: #FDE68A;
+
+  --font-display: "Red Hat Display", sans-serif;
+  --font-headline: "Red Hat Display", sans-serif;
+  --font-title: "Radio Canada Big", sans-serif;
+  --font-body: "Radio Canada Big", sans-serif;
+  --font-label: "Radio Canada Big", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-12: 12px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  html {
+    background-color: #0B245B;
+    color: #F8FAFC;
+    font-family: "Radio Canada Big", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(0, 245, 212, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 8%, rgba(168, 85, 247, 0.09), transparent 34%),
+      linear-gradient(180deg, #091E4E 0%, #0B245B 42%, #081C47 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #00F5D4;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+.material-symbols-outlined.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+}
+
+.glow-cyan {
+  box-shadow: 0 0 16px rgba(0, 245, 212, 0.22);
+}
+
+.glow-cyan-strong {
+  box-shadow: 0 0 22px rgba(0, 245, 212, 0.34);
+}
+
+.glow-violet {
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.26);
+}
+
+.glow-green {
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.16);
+}
+
+.glow-warning {
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.18);
+}
+
+.glow-error {
+  box-shadow: 0 0 16px rgba(255, 77, 109, 0.22);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

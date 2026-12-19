@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArogyaPulse — AI Symptom Checker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f6d6217473a372c8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B245B',
+        'surface-container-low': '#102E6E',
+        'surface-container': '#163A82',
+        'surface-container-high': '#1E489B',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#2B59B5',
+        'outline-variant': '#3B6ED0',
+        'primary': '#00F5D4',
+        'on-primary': '#070B14',
+        'primary-container': '#00382F',
+        'on-primary-container': '#B6FFED',
+        'secondary': '#39FF14',
+        'on-secondary': '#070B14',
+        'secondary-container': '#053900',
+        'on-secondary-container': '#CBFFB6',
+        'mint': '#10B981',
+        'on-mint': '#070B14',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#070B14',
+        'tertiary-container': '#2C0051',
+        'on-tertiary-container': '#F0DBFF',
+        'error': '#FF4D6D',
+        'on-error': '#070B14',
+        'error-container': '#410002',
+        'on-error-container': '#FFDAD6',
+        'warning': '#F59E0B',
+        'on-warning': '#070B14',
+        'warning-container': '#3B2200',
+        'on-warning-container': '#FDE68A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col relative pb-24">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md px-gutter-md py-3.5 border-b border-outline flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../home-hub/HomeHub.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline text-on-surface hover:border-tertiary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+          </span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">AI Symptom Triage</h1>
+        </div>
+      </div>
+      <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-tertiary-container border border-tertiary font-label text-label-sm text-on-tertiary-container">Clinical AI</span>
+    </header>
+
+    <!-- Top Disclaimer Strip -->
+    <div class="bg-error-container/60 border-b border-error/50 px-gutter-md py-2 flex items-center gap-2">
+      <span class="material-symbols-outlined text-error text-[16px] shrink-0" aria-hidden="true">emergency</span>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-error-container">
+        Not a medical diagnosis. In an emergency, call 108 / 112.
+      </p>
+    </div>
+
+    <main class="px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- AI Prompt Bubble -->
+      <div class="bg-surface-container border border-tertiary/60 rounded-lg p-gutter-md flex flex-col gap-3 shadow-[0_0_16px_rgba(168,85,247,0.14)]">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+          Select the primary symptoms you are experiencing and how long they have lasted:
+        </p>
+
+        <!-- Quick-Tap Glowing Outline Symptom Chips -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="px-3.5 py-1.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Fever</span>
+          </button>
+          <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low border border-tertiary text-on-tertiary-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Cough</span>
+          </button>
+          <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Joint Pain</span>
+          </button>
+          <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Post-Op Swelling</span>
+          </button>
+          <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Dizziness</span>
+          </button>
+        </div>
+
+        <!-- Duration Chips -->
+        <div class="pt-2 border-t border-outline flex items-center gap-2 flex-wrap">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Duration:</span>
+          <button type="button" class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">&lt; 24 hrs</span>
+          </button>
+          <button type="button" class="px-3 py-1 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">
+            <span data-design-text-token="label-sm">2–3 Days</span>
+          </button>
+          <button type="button" class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">4+ Days</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Structured Triage Result Card (Consult Doctor Amber Urgency Border) -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-warning rounded-lg p-gutter-md flex flex-col gap-3 shadow-[0_0_16px_rgba(245,158,11,0.16)]">
+        <div class="flex items-center justify-between gap-2">
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container border border-warning text-on-warning-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-warning text-[16px]" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-sm">Consult Doctor Today</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Moderate Urgency</span>
+        </div>
+
+        <div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Persistent Fever &amp; Dry Cough (2–3 Days)</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">
+            A 3-day fever with cough warrants a quick physician evaluation to rule out viral or bacterial respiratory infection. Stay hydrated and monitor temperature every 4 hours.
+          </p>
+        </div>
+
+        <!-- One-Tap CTAs -->
+        <footer class="pt-2.5 border-t border-outline grid grid-cols-2 gap-2.5">
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_12px_rgba(0,245,212,0.25)]">
+            <span data-design-text-token="label-lg">Book Video Consult</span>
+          </button>
+          <a href="../pharmacy-cart/PharmacyCart.html" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-surface-container-low border border-primary text-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Order OTC</span>
+          </a>
+        </footer>
+      </article>
+
+    </main>
+
+    <!-- Chat Input Dock -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-surface-container/95 backdrop-blur-md border-t border-outline-variant px-gutter-md py-3 flex items-center gap-2.5">
+      <input type="text" placeholder="Describe additional symptoms..." aria-label="Describe additional symptoms" class="flex-1 bg-surface-container-low border border-tertiary/50 rounded-full px-4 py-2.5 text-body-md font-body text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:border-tertiary">
+      <button type="button" aria-label="Send message" class="w-10 h-10 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+      </button>
+    </div>
+
+  </div>
+
+
+</body></html>

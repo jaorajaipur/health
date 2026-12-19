@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArogyaPulse — Health Records Vault</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f6d6217473a372c8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B245B',
+        'surface-container-low': '#102E6E',
+        'surface-container': '#163A82',
+        'surface-container-high': '#1E489B',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#2B59B5',
+        'outline-variant': '#3B6ED0',
+        'primary': '#00F5D4',
+        'on-primary': '#070B14',
+        'primary-container': '#00382F',
+        'on-primary-container': '#B6FFED',
+        'secondary': '#39FF14',
+        'on-secondary': '#070B14',
+        'secondary-container': '#053900',
+        'on-secondary-container': '#CBFFB6',
+        'mint': '#10B981',
+        'on-mint': '#070B14',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#070B14',
+        'tertiary-container': '#2C0051',
+        'on-tertiary-container': '#F0DBFF',
+        'error': '#FF4D6D',
+        'on-error': '#070B14',
+        'error-container': '#410002',
+        'on-error-container': '#FFDAD6',
+        'warning': '#F59E0B',
+        'on-warning': '#070B14',
+        'warning-container': '#3B2200',
+        'on-warning-container': '#FDE68A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col relative pb-36">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md px-gutter-md py-3.5 border-b border-outline flex items-center justify-between gap-3">
+      <div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Health Records Vault</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">ABDM Encrypted • 12 Files</span>
+      </div>
+      <span class="w-9 h-9 rounded-full bg-surface-container border border-secondary/60 flex items-center justify-center">
+        <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">lock</span>
+      </span>
+    </header>
+
+    <main class="px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Segmented Tabs: Prescriptions, Lab Reports, Invoices -->
+      <div class="grid grid-cols-3 gap-1 bg-surface-container border border-outline rounded-full p-1">
+        <button type="button" class="py-2 px-2 rounded-full bg-primary text-on-primary font-label text-label-sm text-center shadow-[0_0_12px_rgba(0,245,212,0.25)]">
+          <span data-design-text-token="label-sm">Prescriptions</span>
+        </button>
+        <button type="button" class="py-2 px-2 rounded-full text-on-surface-variant font-label text-label-sm text-center hover:text-on-surface">
+          <span data-design-text-token="label-sm">Lab Reports</span>
+        </button>
+        <button type="button" class="py-2 px-2 rounded-full text-on-surface-variant font-label text-label-sm text-center hover:text-on-surface">
+          <span data-design-text-token="label-sm">Invoices</span>
+        </button>
+      </div>
+
+      <!-- Family Member Filter Pills -->
+      <div class="flex items-center gap-2">
+        <button data-component-id="chip-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">All</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Self</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Parents</span>
+        </button>
+      </div>
+
+      <!-- Chronological Dark PDF Document Cards -->
+      <section class="flex flex-col gap-3">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-11 h-11 rounded-md bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">picture_as_pdf</span>
+            </span>
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Cardiology Rx — Dr. Mehta</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Parents • 16 Dec 2026 • 1.2 MB</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" aria-label="Share record" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline text-primary flex items-center justify-center hover:border-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+            </button>
+            <button type="button" aria-label="Download PDF" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline text-primary flex items-center justify-center hover:border-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            </button>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-11 h-11 rounded-md bg-secondary-container border border-secondary/40 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">picture_as_pdf</span>
+            </span>
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Post-Op Discharge Summary</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Self • 04 Dec 2026 • 2.8 MB</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" aria-label="Share record" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline text-primary flex items-center justify-center hover:border-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+            </button>
+            <button type="button" aria-label="Download PDF" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline text-primary flex items-center justify-center hover:border-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            </button>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-11 h-11 rounded-md bg-tertiary-container border border-tertiary/40 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-tertiary text-[22px]" aria-hidden="true">picture_as_pdf</span>
+            </span>
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Orthopedic Follow-up Rx</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Self • 21 Nov 2026 • 840 KB</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" aria-label="Share record" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline text-primary flex items-center justify-center hover:border-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+            </button>
+            <button type="button" aria-label="Download PDF" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline text-primary flex items-center justify-center hover:border-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Glowing Electric Cyan Floating Action Button -->
+    <div class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30 flex justify-end pointer-events-none">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="pointer-events-auto inline-flex items-center gap-2 px-4 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_20px_rgba(0,245,212,0.4)]">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Upload Record</span>
+      </button>
+    </div>
+
+    <!-- Floating Dark Glass 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[366px] z-40 bg-surface-container/90 backdrop-blur-md border border-outline-variant rounded-xl px-2 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.6)]">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home-hub/HomeHub.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../home-nursing/HomeNursing.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Services</span>
+          </a>
+        </li>
+        <li>
+          <a href="../health-records/HealthRecords.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+            <span class="material-symbols-outlined text-[22px] drop-shadow-[0_0_8px_rgba(0,245,212,0.6)]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder_shared</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Records</span>
+          </a>
+        </li>
+        <li>
+          <a href="../health-insurance/HealthInsurance.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Insurance</span>
+          </a>
+        </li>
+        <li>
+          <a href="../health-records/HealthRecords.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

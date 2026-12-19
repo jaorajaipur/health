@@ -1,0 +1,6 @@
+{
+  "name": "ArogyaPulse",
+  "description": "Integrated digital healthcare hub for express pharmacy orders, diagnostic lab bookings, AI symptom triage, home nursing, medical equipment rental, insurance claims, and encrypted health records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

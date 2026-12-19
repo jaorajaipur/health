@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArogyaPulse — Pharmacy &amp; Rx Cart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f6d6217473a372c8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B245B',
+        'surface-container-low': '#102E6E',
+        'surface-container': '#163A82',
+        'surface-container-high': '#1E489B',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#2B59B5',
+        'outline-variant': '#3B6ED0',
+        'primary': '#00F5D4',
+        'on-primary': '#070B14',
+        'primary-container': '#00382F',
+        'on-primary-container': '#B6FFED',
+        'secondary': '#39FF14',
+        'on-secondary': '#070B14',
+        'secondary-container': '#053900',
+        'on-secondary-container': '#CBFFB6',
+        'mint': '#10B981',
+        'on-mint': '#070B14',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#070B14',
+        'tertiary-container': '#2C0051',
+        'on-tertiary-container': '#F0DBFF',
+        'error': '#FF4D6D',
+        'on-error': '#070B14',
+        'error-container': '#410002',
+        'on-error-container': '#FFDAD6',
+        'warning': '#F59E0B',
+        'on-warning': '#070B14',
+        'warning-container': '#3B2200',
+        'on-warning-container': '#FDE68A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col relative pb-32">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md px-gutter-md py-3.5 border-b border-outline flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../home-hub/HomeHub.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Pharmacy Cart</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">2 items • Jaipur - 302021</span>
+        </div>
+      </div>
+      <span data-component-id="badge-cyan" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">bolt</span>
+        <span data-design-text-token="label-sm">2-hr Express</span>
+      </span>
+    </header>
+
+    <main class="px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Medicine Card 1 (Rx Required + Stepper) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container border border-error text-on-error-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Rx Required</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Strip of 15 tablets</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mt-1">Atorva Gold 20 Tablet</h2>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">Atorvastatin (20mg) + Clopidogrel (75mg)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-outline">
+          <div class="flex items-baseline gap-2">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">₹284</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through tabular-nums">₹335</span>
+          </div>
+
+          <!-- Neon-Bordered Quantity Stepper -->
+          <div class="inline-flex items-center rounded-full border border-primary bg-surface-container-low p-0.5">
+            <button type="button" aria-label="Decrease quantity" class="w-8 h-8 rounded-full flex items-center justify-center text-primary hover:bg-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span data-design-text-token="label-lg" class="px-3 font-label text-label-lg text-on-surface tabular-nums">1</span>
+            <button type="button" aria-label="Increase quantity" class="w-8 h-8 rounded-full flex items-center justify-center text-primary hover:bg-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Glowing Bio-Green Generic Substitute Comparison Card -->
+        <div class="bg-secondary-container/40 border border-secondary rounded-md p-3 flex items-center justify-between gap-3 shadow-[0_0_12px_rgba(57,255,20,0.12)]">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Cheaper Generic Substitute Available</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Atorclop 20 • Same Salt • ₹118 <span class="text-secondary font-label">(Save 58%)</span></p>
+          </div>
+          <button type="button" class="px-3 py-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">Switch</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Medicine Card 2 (OTC) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Bottle of 60 capsules • OTC</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Neurobion Forte D3</h2>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">Methylcobalamin + Vitamin D3 (2000 IU)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-outline">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">₹196</span>
+          <div class="inline-flex items-center rounded-full border border-primary bg-surface-container-low p-0.5">
+            <button type="button" aria-label="Decrease quantity" class="w-8 h-8 rounded-full flex items-center justify-center text-primary hover:bg-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span data-design-text-token="label-lg" class="px-3 font-label text-label-lg text-on-surface tabular-nums">1</span>
+            <button type="button" aria-label="Increase quantity" class="w-8 h-8 rounded-full flex items-center justify-center text-primary hover:bg-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Toggleable Upload / Attach Prescription Strip -->
+      <section class="bg-surface-container border border-primary/60 rounded-lg p-gutter-md flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-10 h-10 rounded-md bg-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">upload_file</span>
+          </span>
+          <div class="min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Upload / Attach Prescription</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Required for Atorva Gold 20</p>
+          </div>
+        </div>
+        <button type="button" class="px-3.5 py-2 rounded-full border border-primary text-primary font-label text-label-lg shrink-0 hover:bg-primary-container">
+          <span data-design-text-token="label-lg">Attach Rx</span>
+        </button>
+      </section>
+
+      <!-- Delivery ETA Chip -->
+      <div class="flex items-center justify-between bg-surface-container-low border border-outline rounded-lg px-4 py-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Arriving today by <strong class="text-primary">05:45 PM</strong></span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Free Delivery</span>
+      </div>
+
+    </main>
+
+    <!-- Sticky Bottom Checkout Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-surface-container/95 backdrop-blur-md border-t border-outline-variant px-gutter-md py-3.5 flex items-center justify-between gap-4">
+      <div>
+        <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Total Payable</span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">₹480</span>
+      </div>
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_18px_rgba(0,245,212,0.32)]">
+        <span data-design-text-token="label-lg">Proceed to Checkout</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
+
+  </div>
+
+
+</body></html>
